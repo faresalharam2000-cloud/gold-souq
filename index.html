@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>منصة الذهب</title>
+<script>if(/#shop=/i.test(location.hash))document.documentElement.classList.add('pub-route');</script>
+<style>html.pub-route #authScreen{display:none!important}</style>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Tahoma,sans-serif;background:#f8fafc;line-height:1.5;font-size:14px;color:#1e293b}
@@ -66,7 +68,6 @@ td{padding:10px 12px;border-bottom:1px solid #f1f5f9}
 .ttl{text-align:center;margin-bottom:20px}
 .ttl h1{font-size:26px;color:#1e293b}
 .ttl p{color:#64748b;margin-top:4px}
-/* ============ Modal ============ */
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center;padding:12px;z-index:300;overflow-y:auto}
 .md{background:#fff;border-radius:12px;width:100%;max-width:600px;margin:auto;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 .mh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #e2e8f0}
@@ -128,7 +129,7 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
  chat:'M4 4h16v12H9l-5 4z',image:'M4 4h16v16H4zM4 17l5-5 4 4 3-3 4 4M15 8v.5',user:'M12 4a4 4 0 100 8 4 4 0 000-8M4 21c0-4 4-6 8-6s8 2 8 6',home:'M3 11l9-8 9 8M5 10v11h14V10',lock:'M6 11h12v10H6zM8 11V7a4 4 0 017-2'};
  const M={'💎':['gem'],'👑':['crown'],'➕':['plus'],'📦':['box'],'🔗':['link'],'✅':['ok','#3df5a7'],'🔧':['tool'],'⚠':['warn','#ffc45c'],'📱':['phone'],'📞':['phone'],'🚗':['car'],'💸':['money','#ff8298'],'💰':['money','#ffc45c'],'💵':['money','#3df5a7'],'📋':['list'],'📜':['list'],'🔴':['dot','#ff5d7a'],
  '🛡':['shield','#3df5a7'],'⚙':['gear'],'🖨':['print'],'🗑':['trash','#ff8298'],'🔄':['refresh'],'💡':['bulb','#ffc45c'],'💾':['disk'],'🚪':['out'],'📥':['down'],'📤':['up'],'📅':['date'],'📊':['list'],'🔍':['search'],'✏':['edit'],
- '🕐':['clock'],'⏳':['clock'],'🏪':['shop'],'🏭':['shop'],'ℹ':['info'],'👁':['eye'],'❌':['x','#ff5d7a'],'💬':['chat'],'🖼':['image'],'👤':['user'],'👥':['user'],'🏠':['home'],'🔓':['lock']};
+ '🕐':['clock'],'⏳':['clock'],'🏪':['shop'],'🏭':['shop'],'ℹ':['info'],'👁':['eye'],'❌':['x','#ff5d7a'],'💬':['chat'],'🖼':['image'],'👤':['user'],'👥':['user'],'🏠':['home'],'🔓':['lock'],'📷':['image'],'🟢':['dot','#3df5a7'],'▶':['ok','#3df5a7'],'⏸':['dot','#ffc45c']};
  const re=/(\p{Extended_Pictographic}\uFE0F?)/u,NS='http://www.w3.org/2000/svg';
  function icon(c){const [k,col]=M[c.replace('\uFE0F','')]||['dot'];const s=document.createElementNS(NS,'svg'),p=document.createElementNS(NS,'path');
   for(const [a,v] of Object.entries({viewBox:'0 0 24 24',width:'1.25em',height:'1.25em',fill:'none',stroke:col||'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',style:'display:inline-block;vertical-align:-.25em;margin-inline-end:.2em;pointer-events:none'}))s.setAttribute(a,v);
@@ -159,7 +160,7 @@ window.addEventListener('click',e=>{
 <style>main [style*="linear-gradient"],#mB [style*="linear-gradient"]{background:#0a261f!important;color:var(--iv)!important;border-color:var(--ln)!important}main [style*="background:#d"],main [style*="background:#e"]{background:transparent!important}</style>
 </head>
 <body>
- 
+
 <!-- شاشة تسجيل الدخول -->
 <div id="authScreen" class="scr">
   <div class="crd">
@@ -169,22 +170,22 @@ window.addEventListener('click',e=>{
       <button class="on" id="tbShop" onclick="switchAuth('shop')">صائغ</button>
       <button id="tbAdmin" onclick="switchAuth('admin')">مدير</button>
     </div>
- 
+
     <div id="shopForm">
   <div class="f"><label>اسم المحل</label><input id="lName" placeholder="مثال: مجوهرات الفيصل"></div>
   <div class="f"><label>كلمة المرور</label><input id="lPass" type="password"></div>
   <button class="b p" style="width:100%;padding:12px;font-size:14px" onclick="doShopLogin()">دخول</button>
 </div>
- 
+
     <div id="adminForm" class="h">
       <div class="f"><label>كلمة سر الأدمن</label><input id="aPass" type="password"></div>
       <button class="b p" style="width:100%;padding:12px;font-size:14px" onclick="doAdminLogin()">دخول</button>
     </div>
- 
+
     <div id="authMsg" class="msg"></div>
   </div>
 </div>
- 
+
 <!-- شاشة الأدمن -->
 <div id="adminScreen" class="h">
   <header>
@@ -202,7 +203,7 @@ window.addEventListener('click',e=>{
   </nav>
   <main id="adminContent"></main>
 </div>
- 
+
 <!-- شاشة الصائغ -->
 <div id="shopScreen" class="h">
   <header>
@@ -220,9 +221,8 @@ window.addEventListener('click',e=>{
   </nav>
   <main id="shopContent"></main>
 </div>
- 
-<!-- شاشة المحل العامة (للزبون) -->
-  <!-- نافذة منبثقة -->
+
+<!-- نافذة منبثقة -->
 <div id="ov" class="ov h">
   <div class="md">
     <div class="mh">
@@ -233,6 +233,7 @@ window.addEventListener('click',e=>{
     <div class="mf" id="mF"></div>
   </div>
 </div>
+
 <div id="publicScreen" class="h">
   <header>
     <div class="br" id="pubShopName">💎</div>
@@ -242,11 +243,11 @@ window.addEventListener('click',e=>{
   </header>
   <main id="publicContent"></main>
 </div>
- 
+
 <script>
 // ==================== SQL Shim ====================
 const API = '/api/db';
- 
+
 async function sqlQuery(query, params = []) {
   const r = await fetch(API, {
     method: 'POST',
@@ -257,7 +258,7 @@ async function sqlQuery(query, params = []) {
   if (!r.ok) throw new Error(j.error || 'خطأ في الاستعلام');
   return j.data;
 }
- 
+
 class QB {
   constructor(t) { this.t = t; this.f = []; this.mode = 'select'; this.cols = '*'; this.data = null; this.ord = null; this.lim = null; this.single_ = false; }
   select(c='*') { if (this.mode==='select') this.cols = c; else this.ret = true; return this; }
@@ -318,11 +319,10 @@ class QB {
   then(r, j) { return this._run().then(r, j); }
 }
 const db = { from: t => new QB(t) };
- 
+
 // ==================== Utilities ====================
-  // ==================== Currency ====================
-const CURRENCY = 'ل.س';   // ← غيّرها هنا لو أردت عملة أخرى
-  // ==================== Modal ====================
+const CURRENCY = 'ل.س';
+
 function openModal(title, body, footer) {
   $('#mT').textContent = title || '';
   $('#mB').innerHTML = body || '';
@@ -330,55 +330,56 @@ function openModal(title, body, footer) {
   $('#ov').classList.remove('h');
   document.body.style.overflow = 'hidden';
 }
- 
+
 function closeModal() {
   $('#ov').classList.add('h');
   document.body.style.overflow = '';
+  _lbActive = false;
+  _lbImages = [];
 }
- 
-// إغلاق الـ Modal عند الضغط على الخلفية
+
 document.addEventListener('click', function(e) {
   if (e.target && e.target.id === 'ov') closeModal();
 });
- 
-// إغلاق عند ESC
+
 document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeModal();
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (!_lbActive) return;
+  if (e.key === 'ArrowLeft') { lightboxNav(-1); e.preventDefault(); }
+  if (e.key === 'ArrowRight') { lightboxNav(1); e.preventDefault(); }
 });
-  // ==================== Image Compression ====================
-// تضغط الصورة: تصغير لأقصى 900px + تحويل JPEG بجودة 0.75
+
 function compressImage(file, maxWidth, quality) {
   maxWidth = maxWidth || 900;
   quality = quality || 0.75;
   return new Promise(function(resolve, reject) {
     if (!file.type.startsWith('image/')) return reject(new Error('الملف ليس صورة'));
- 
+
     const reader = new FileReader();
     reader.onload = function(e) {
       const img = new Image();
       img.onload = function() {
         let w = img.width;
         let h = img.height;
- 
+
         if (w > maxWidth) {
           h = Math.round(h * (maxWidth / w));
           w = maxWidth;
         }
- 
+
         const canvas = document.createElement('canvas');
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
- 
-        // خلفية بيضاء (لتفادي الشفافية السوداء عند التحويل JPEG)
+
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
         ctx.drawImage(img, 0, 0, w, h);
- 
+
         const dataUrl = canvas.toDataURL('image/jpeg', quality);
         const originalKB = Math.round(file.size / 1024);
         const compressedKB = Math.round((dataUrl.length * 3 / 4) / 1024);
- 
+
         resolve({
           dataUrl: dataUrl,
           originalKB: originalKB,
@@ -400,11 +401,86 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt
 const mn = n => (Number(n)||0).toLocaleString('en-US', { maximumFractionDigits: 2 });
 const fT = t => t ? String(t).slice(0,16).replace('T',' ') : '';
 const uid = () => crypto.randomUUID ? crypto.randomUUID() : 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2,9);
- 
+
 // ==================== State ====================
 let session = { admin: null, shop: null, prices: {}, publicShop: null };
 let adminList = [];
- 
+let _lbImages = [];
+let _lbIndex = 0;
+let _lbActive = false;
+let productImages = [];
+let shopSearchQuery = '';
+let editingProductId = null;
+
+// ==================== Helpers ====================
+function getProductImages(p) {
+  if (Array.isArray(p.images) && p.images.length > 0) {
+    return p.images.filter(Boolean);
+  }
+  if (p.image_data) return [p.image_data];
+  if (p.image_url) return [p.image_url];
+  return [];
+}
+
+async function ensureSchema() {
+  if (sessionStorage.getItem('gold_schema_v2') === '1') return;
+  try {
+    await Promise.all([
+      sqlQuery('ALTER TABLE shops ADD COLUMN IF NOT EXISTS pub_show_prices BOOLEAN DEFAULT TRUE'),
+      sqlQuery('ALTER TABLE shops ADD COLUMN IF NOT EXISTS pub_show_details BOOLEAN DEFAULT TRUE'),
+      sqlQuery('ALTER TABLE shops ADD COLUMN IF NOT EXISTS pub_show_calculator BOOLEAN DEFAULT TRUE'),
+      sqlQuery('ALTER TABLE shops ADD COLUMN IF NOT EXISTS pub_show_wa BOOLEAN DEFAULT TRUE'),
+      sqlQuery("ALTER TABLE products ADD COLUMN IF NOT EXISTS images JSONB DEFAULT '[]'::jsonb")
+    ]);
+    sessionStorage.setItem('gold_schema_v2', '1');
+  } catch (e) {
+    console.warn('ensureSchema failed:', e.message);
+  }
+}
+
+// ==================== Lightbox ====================
+function openLightbox(images, index) {
+  _lbImages = images || [];
+  _lbIndex = Math.max(0, Math.min(index || 0, _lbImages.length - 1));
+  if (_lbImages.length === 0) return;
+  _lbActive = true;
+  renderLightbox();
+}
+
+function renderLightbox() {
+  const total = _lbImages.length;
+  const hasPrev = _lbIndex > 0;
+  const hasNext = _lbIndex < total - 1;
+  const src = _lbImages[_lbIndex];
+
+  const body =
+    '<div style="text-align:center">' +
+      '<img src="' + src + '" style="max-width:100%;max-height:70vh;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)">' +
+      (total > 1 ? '<div style="margin-top:12px;color:#64748b;font-size:13px;font-weight:700">' + (_lbIndex + 1) + ' / ' + total + '</div>' : '') +
+    '</div>';
+
+  const footer =
+    (total > 1
+      ? '<button class="b" ' + (hasPrev ? 'onclick="lightboxNav(-1)"' : 'disabled style="opacity:.4;cursor:not-allowed"') + '>السابقة</button>' +
+        '<button class="b" ' + (hasNext ? 'onclick="lightboxNav(1)"' : 'disabled style="opacity:.4;cursor:not-allowed"') + '>التالية</button>'
+      : '') +
+    '<button class="b p" onclick="closeModal()">إغلاق</button>';
+
+  openModal('🖼️ صورة المنتج', body, footer);
+}
+
+function lightboxNav(dir) {
+  const ni = _lbIndex + dir;
+  if (ni < 0 || ni >= _lbImages.length) return;
+  _lbIndex = ni;
+  renderLightbox();
+}
+
+function openProductLightbox(pid, idx) {
+  const imgs = (window._productImages && window._productImages[pid]) || [];
+  openLightbox(imgs, idx || 0);
+}
+
 // ==================== Auth ====================
 function switchAuth(mode) {
   $('#tbShop').classList.toggle('on', mode === 'shop');
@@ -414,7 +490,7 @@ function switchAuth(mode) {
   $('#authMsg').textContent = '';
 }
 function authMsg(m) { $('#authMsg').textContent = m; }
- 
+
 async function doShopLogin() {
   const name = $('#lName').value.trim();
   const pass = $('#lPass').value;
@@ -446,17 +522,17 @@ async function doAdminLogin() {
     showAdminScreen();
   } catch (e) { authMsg('خطأ: ' + e.message); }
 }
- 
+
 async function loadPrices() {
   const r = await db.from('gold_prices').select('*');
   if (!r.error && r.data) {
     session.prices = Object.fromEntries(r.data.map(p => [p.karat, +p.price_per_gram]));
   }
 }
- 
+
 function adminLogout() { session.admin = null; sessionStorage.removeItem('gold_admin'); location.hash = ''; location.reload(); }
 function shopLogout() { session.shop = null; localStorage.removeItem('gold_shop_session'); location.reload(); }
- 
+
 // ==================== Screen Control ====================
 function hideAll() {
   $('#authScreen').classList.add('h');
@@ -467,19 +543,23 @@ function hideAll() {
 function showAdminScreen() { hideAll(); $('#adminScreen').classList.remove('h'); adminTab('prices'); }
 function showShopScreen() { hideAll(); $('#shopScreen').classList.remove('h'); $('#shopTitle').textContent = session.shop.name; shopTab('products'); }
 function showPublicScreen() { hideAll(); $('#publicScreen').classList.remove('h'); }
- 
+
 // ==================== Admin Panel ====================
-  async function adminLoadList() {
+async function adminLoadList() {
   const r = await db.from('shops').select('*').order('created_at', { ascending: false });
   adminList = r.data || [];
- 
-  // جلب الإحصائيات (عدد المنتجات + حجم التخزين)
+
   try {
     const stats = await sqlQuery(`
       SELECT 
         s.id,
         COUNT(p.id)::int as product_count,
-        COALESCE(SUM(LENGTH(p.image_data)), 0)::bigint as image_bytes
+        COALESCE(SUM(
+          GREATEST(
+            COALESCE(LENGTH(p.image_data), 0),
+            COALESCE(LENGTH(p.images::text), 0)
+          )
+        ), 0)::bigint as image_bytes
       FROM shops s
       LEFT JOIN products p ON p.shop_id = s.id
       GROUP BY s.id
@@ -500,10 +580,10 @@ function adminTab(t) {
   else if (t === 'addShop') adminAddShop();
   else if (t === 'settings') adminSettings();
 }
- 
+
 function adminRefresh() { adminLoadList().then(() => adminTab(getActiveAdminTab())); }
 function getActiveAdminTab() { const el = $('#adminScreen .nav button.on'); return el ? el.dataset.tab : 'prices'; }
- 
+
 function adminPrices() {
   const karats = [24,22,21,18,14];
   $('#adminContent').innerHTML = `
@@ -522,7 +602,7 @@ function adminPrices() {
     </div>
   `;
 }
- 
+
 async function savePrices() {
   const karats = [24,22,21,18,14];
   try {
@@ -553,25 +633,22 @@ function adminShops() {
          : days <= 7 ? '<span class="bd w">' + days + ' يوم</span>'
          : '<span class="bd o">' + days + ' يوم</span>')
       : '—';
- 
+
     const pwHtml = '<span style="font-family:monospace;background:#f1f5f9;padding:3px 8px;border-radius:6px;cursor:pointer;border:1px solid #e2e8f0;font-size:12px" onclick="copyToClipboard(\'' + esc(s.password || '').replace(/'/g, "\\'") + '\', this)" title="اضغط للنسخ">' + esc(s.password || '—') + '</span>';
- 
-    // ====== إحصائيات التخزين والمنتجات ======
+
     const st = s._stats || { product_count: 0, image_bytes: 0 };
     const maxP = s.max_products || 100;
     const usedP = parseInt(st.product_count) || 0;
     const usedPct = Math.min(100, Math.round((usedP / maxP) * 100));
- 
-    // حجم التخزين بالكيلوبايت
+
     const bytes = parseInt(st.image_bytes) || 0;
     const kb = bytes / 1024;
     let sizeStr;
     if (kb < 1024) sizeStr = kb.toFixed(1) + ' KB';
     else sizeStr = (kb / 1024).toFixed(2) + ' MB';
- 
-    // لون شريط الاستخدام
+
     const barColor = usedPct >= 90 ? '#dc2626' : usedPct >= 70 ? '#d97706' : '#16a34a';
- 
+
     const productCell =
       '<div style="min-width:120px">' +
         '<div style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px">' +
@@ -581,13 +658,13 @@ function adminShops() {
           '<div style="background:' + barColor + ';height:100%;width:' + usedPct + '%"></div>' +
         '</div>' +
       '</div>';
- 
+
     const storageCell =
       '<div style="text-align:center">' +
         '<div style="font-size:13px;font-weight:700;color:#2563eb">' + sizeStr + '</div>' +
         '<div style="font-size:10.5px;color:#64748b;margin-top:2px">صور</div>' +
       '</div>';
- 
+
     rows += '<tr>' +
       '<td>' + (i + 1) + '</td>' +
       '<td><strong>' + esc(s.name) + '</strong><div style="font-size:11px;color:#64748b">' + esc(s.owner_name || '—') + '</div></td>' +
@@ -608,7 +685,7 @@ function adminShops() {
       '</div></td>' +
     '</tr>';
   });
- 
+
   $('#adminContent').innerHTML = `
     <div class="panel">
       <h2>🏪 المحلات (${adminList.length})</h2>
@@ -626,12 +703,12 @@ function adminShops() {
     </div>
   `;
 }
-  function openShopEditModal(id) {
+function openShopEditModal(id) {
   const s = adminList.find(function(x) { return x.id === id; });
   if (!s) return;
- 
+
   const maxP = s.max_products || 100;
- 
+
   const body =
     '<div class="g2">' +
       '<div class="f"><label>اسم المحل *</label><input id="editName" value="' + esc(s.name || '') + '"></div>' +
@@ -654,14 +731,14 @@ function adminShops() {
       '<label>ملاحظة داخلية (لا يراها الصائغ)</label>' +
       '<textarea id="editNotes" rows="2" style="font-family:inherit;resize:vertical">' + esc(s.notes || '') + '</textarea>' +
     '</div>';
- 
+
   const footer =
     '<button class="b" onclick="closeModal()">إلغاء</button>' +
     '<button class="b p" onclick="saveShopEdit(\'' + id + '\')">💾 حفظ التعديلات</button>';
- 
+
   openModal('✏️ تعديل بيانات: ' + s.name, body, footer);
 }
- 
+
 async function saveShopEdit(id) {
   const name = $('#editName').value.trim();
   const owner = $('#editOwner').value.trim();
@@ -671,30 +748,28 @@ async function saveShopEdit(id) {
   const pass = $('#editPass').value;
   const maxP = parseInt($('#editMaxP').value) || 100;
   const notes = $('#editNotes').value.trim();
- 
+
   if (!name) return alert('اسم المحل مطلوب');
   if (!slug) return alert('الرابط مطلوب');
   if (!/^[a-z0-9-]+$/.test(slug)) return alert('الرابط: حروف إنجليزية صغيرة وأرقام وشُرَط فقط');
   if (!wa) return alert('رقم واتساب مطلوب');
   if (!pass || pass.length < 4) return alert('كلمة المرور 4 أحرف على الأقل');
   if (maxP < 10) return alert('الحد الأقصى 10 على الأقل');
- 
+
   const s = adminList.find(function(x) { return x.id === id; });
   if (!s) return;
- 
-  // التحقق من عدم تكرار الاسم أو الرابط
+
   const dupName = await sqlQuery('SELECT id FROM shops WHERE name = $1 AND id != $2', [name, id]);
   if (dupName.length > 0) return alert('⚠️ اسم المحل مستخدم من قبل');
- 
+
   const dupSlug = await sqlQuery('SELECT id FROM shops WHERE slug = $1 AND id != $2', [slug, id]);
   if (dupSlug.length > 0) return alert('⚠️ الرابط مستخدم من قبل');
- 
-  // تحذير لو الحد الجديد أصغر من عدد المنتجات الحالي
+
   const currentCount = s._stats ? s._stats.product_count : 0;
   if (maxP < currentCount) {
     if (!confirm('⚠️ الحد الجديد (' + maxP + ') أقل من عدد المنتجات الحالي (' + currentCount + ').\n\nالصائغ لن يستطيع إضافة منتجات جديدة حتى يحذف. متابعة؟')) return;
   }
- 
+
   try {
     await sqlQuery(
       'UPDATE shops SET name=$1, owner_name=$2, slug=$3, whatsapp=$4, city=$5, password=$6, max_products=$7, notes=$8 WHERE id=$9',
@@ -726,7 +801,7 @@ function adminAddShop() {
     </div>
   `;
 }
- 
+
 async function createShop() {
   const name = $('#nsName').value.trim();
   const owner = $('#nsOwner').value.trim();
@@ -736,14 +811,14 @@ async function createShop() {
   const city = $('#nsCity').value.trim();
   const days = parseInt($('#nsDays').value) || 30;
   const maxP = parseInt($('#nsMaxP').value) || 100;
- 
+
   if (!name || !slug || !pass || !wa) return alert('املأ الحقول الإجبارية');
   if (!/^[a-z0-9-]+$/.test(slug)) return alert('الرابط: حروف إنجليزية صغيرة وأرقام وشُرَط فقط');
   if (pass.length < 4) return alert('كلمة المرور 4 أحرف على الأقل');
   if (maxP < 10) return alert('الحد الأقصى 10 على الأقل');
- 
+
   const exp = new Date(); exp.setDate(exp.getDate() + days);
- 
+
   try {
     await sqlQuery(
       'INSERT INTO shops (name, owner_name, slug, password, whatsapp, city, expires_at, status, max_products) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)',
@@ -760,17 +835,17 @@ async function createShop() {
 async function extendShop(id) {
   const s = adminList.find(x => x.id === id);
   if (!s) return alert('المحل غير موجود');
- 
+
   const days = prompt('كم يوم تريد إضافة؟', '30');
-  if (days === null) return; // المستخدم ألغى
+  if (days === null) return;
   const n = parseInt(days);
   if (isNaN(n) || n < 1) return alert('رقم غير صحيح');
- 
+
   const current = (s.expires_at && new Date(s.expires_at) > new Date())
     ? new Date(s.expires_at)
     : new Date();
   current.setDate(current.getDate() + n);
- 
+
   try {
     await sqlQuery(
       'UPDATE shops SET expires_at = $1, status = $2 WHERE id = $3',
@@ -783,15 +858,15 @@ async function extendShop(id) {
     alert('❌ خطأ في التمديد: ' + e.message);
   }
 }
-  async function reduceShop(id) {
+async function reduceShop(id) {
   const s = adminList.find(function(x) { return x.id === id; });
   if (!s) return alert('المحل غير موجود');
- 
+
   if (!s.expires_at) return alert('لا يوجد تاريخ انتهاء لهذا المحل');
- 
+
   const current = new Date(s.expires_at);
   const daysLeft = Math.ceil((current - new Date()) / 86400000);
- 
+
   const days = prompt(
     '➖ خصم أيام من: ' + s.name + '\n\n' +
     'تاريخ الانتهاء الحالي: ' + current.toLocaleDateString('ar') + '\n' +
@@ -802,17 +877,16 @@ async function extendShop(id) {
   if (days === null) return;
   const n = parseInt(days);
   if (isNaN(n) || n < 1) return alert('رقم غير صحيح');
- 
-  // تحذير لو الخصم سيجعل الحساب منتهياً
+
   const newDate = new Date(current);
   newDate.setDate(newDate.getDate() - n);
   const willExpire = newDate < new Date();
- 
+
   let msg = 'سيصبح تاريخ الانتهاء: ' + newDate.toLocaleDateString('ar');
   if (willExpire) msg += '\n\n⚠️ تحذير: الحساب سيصبح منتهي الصلاحية فوراً!';
- 
+
   if (!confirm(msg + '\n\nمتابعة؟')) return;
- 
+
   try {
     await sqlQuery(
       'UPDATE shops SET expires_at = $1 WHERE id = $2',
@@ -828,11 +902,11 @@ async function extendShop(id) {
 async function toggleShop(id) {
   const s = adminList.find(x => x.id === id);
   if (!s) return alert('المحل غير موجود');
- 
+
   const ns = s.status === 'active' ? 'suspended' : 'active';
   const label = ns === 'suspended' ? 'إيقاف' : 'تفعيل';
   if (!confirm(label + ' حساب "' + s.name + '"؟')) return;
- 
+
   try {
     await sqlQuery('UPDATE shops SET status = $1 WHERE id = $2', [ns, id]);
     await adminLoadList();
@@ -846,7 +920,7 @@ async function resetShopPass(id) {
   if (!s) return;
   const np = prompt('كلمة المرور الجديدة لـ "' + s.name + '":', s.password || '');
   if (!np || np.length < 4) return alert('كلمة المرور 4 أحرف على الأقل');
- 
+
   try {
     await sqlQuery('UPDATE shops SET password = $1 WHERE id = $2', [np, id]);
     await adminLoadList();
@@ -861,7 +935,7 @@ async function deleteShop(id) {
   if (!s) return;
   if (!confirm('حذف "' + s.name + '" نهائياً؟ سيُحذف كل شيء!')) return;
   if (!confirm('تأكيد أخير؟')) return;
- 
+
   try {
     await sqlQuery('DELETE FROM products WHERE shop_id = $1', [id]);
     await sqlQuery('DELETE FROM shops WHERE id = $1', [id]);
@@ -883,7 +957,7 @@ function adminSettings() {
     </div>
   `;
 }
- 
+
 async function changeAdminPass() {
   const cur = $('#curPass').value;
   const np = $('#newPass').value;
@@ -891,27 +965,26 @@ async function changeAdminPass() {
   if (!cur || !np || !np2) return alert('املأ الحقول');
   if (np.length < 4) return alert('4 أحرف على الأقل');
   if (np !== np2) return alert('غير متطابقتين');
- 
+
   const r = await db.from('config').select('*').eq('key', 'admin_password').single();
   if (r.error || r.data.value !== cur) return alert('كلمة السر الحالية خطأ');
- 
+
   const u = await sqlQuery(`UPDATE config SET value = $1, updated_at = now() WHERE key = 'admin_password'`, [np]);
   alert('✅ تم تغيير كلمة السر');
   $('#curPass').value = ''; $('#newPass').value = ''; $('#newPass2').value = '';
 }
- 
+
 // ==================== Shop Panel ====================
 async function shopRefresh() { await loadPrices(); shopTab(getActiveShopTab()); }
 function getActiveShopTab() { const el = $('#shopScreen .nav button.on'); return el ? el.dataset.tab : 'products'; }
- 
+
 function shopTab(t) {
   $$('#shopScreen .nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   if (t === 'products') {
-    editingProductId = null;   // ← إعادة التصفير عند العودة للمنتجات
+    editingProductId = null;
     shopProducts();
   }
   else if (t === 'addProduct') {
-    // لو كان هناك منتج قيد التعديل، لا نُصفّر
     if (editingProductId) {
       shopEditProduct(editingProductId);
     } else {
@@ -920,20 +993,18 @@ function shopTab(t) {
   }
   else if (t === 'settings') shopSettings();
 }
-let shopSearchQuery = '';
- 
+
 async function shopProducts() {
+  window._productImages = window._productImages || {};
   const r = await db.from('products').select('*').eq('shop_id', session.shop.id).order('created_at', { ascending: false });
   const products = r.data || [];
- 
-  // إعادة تحميل بيانات المتجر (للحصول على public_enabled المحدّث)
+
   const sr = await db.from('shops').select('*').eq('id', session.shop.id).single();
   if (!sr.error) session.shop = sr.data;
- 
+
   const publicEnabled = session.shop.public_enabled !== false;
   const shopUrl = location.origin + '/#shop=' + session.shop.slug;
- 
-  // ====== الإحصائيات ======
+
   const stats = {
     total: products.length,
     totalWeight: 0,
@@ -943,7 +1014,7 @@ async function shopProducts() {
     byKarat: {},
     byTag: {},
   };
- 
+
   products.forEach(p => {
     const w = parseFloat(p.weight) || 0;
     const gp = session.prices[p.karat] || 0;
@@ -952,12 +1023,12 @@ async function shopProducts() {
     if (p.making_charge_type === 'per_gram') making = parseFloat(p.making_charge_value || 0) * w;
     else if (p.making_charge_type === 'percent') making = goldValue * parseFloat(p.making_charge_value || 0) / 100;
     else making = parseFloat(p.making_charge_value || 0);
- 
+
     stats.totalWeight += w;
     stats.totalGoldValue += goldValue;
     stats.totalMaking += making;
     stats.totalFullValue += (goldValue + making);
- 
+
     const k = p.karat;
     if (!stats.byKarat[k]) stats.byKarat[k] = { count: 0, weight: 0, goldValue: 0, making: 0, fullValue: 0 };
     stats.byKarat[k].count++;
@@ -965,13 +1036,13 @@ async function shopProducts() {
     stats.byKarat[k].goldValue += goldValue;
     stats.byKarat[k].making += making;
     stats.byKarat[k].fullValue += (goldValue + making);
- 
+
     (p.tags || []).forEach(t => {
       if (!stats.byTag[t]) stats.byTag[t] = 0;
       stats.byTag[t]++;
     });
   });
- 
+
   const goldPricesBar = [24, 22, 21, 18, 14].map(k => `
     <div class="st" style="border-right:4px solid #c9a227">
       <div class="l">عيار ${k}</div>
@@ -979,7 +1050,7 @@ async function shopProducts() {
       <div style="font-size:10.5px;color:#64748b;margin-top:2px">ل.س / جم</div>
     </div>
   `).join('');
- 
+
   const karatRows = [24, 22, 21, 18, 14].map(k => {
     const s = stats.byKarat[k];
     if (!s) return '';
@@ -992,12 +1063,11 @@ async function shopProducts() {
       <td style="color:#16a34a;font-weight:800">${mn(s.fullValue)}</td>
     </tr>`;
   }).join('');
- 
+
   const tagChips = Object.entries(stats.byTag).map(([t, c]) =>
     `<span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700;margin:3px">${esc(t)} (${c})</span>`
   ).join('');
- 
-  // ====== البحث ======
+
   const q = shopSearchQuery.trim().toLowerCase();
   const filteredProducts = q ? products.filter(p => {
     const inSku = (p.sku || '').toLowerCase().includes(q);
@@ -1006,8 +1076,7 @@ async function shopProducts() {
     const inTags = (p.tags || []).some(t => t.toLowerCase().includes(q));
     return inSku || inTitle || inDesc || inTags;
   }) : products;
- 
-  // ====== بطاقات المنتجات ======
+
   let cards = '';
   filteredProducts.forEach(p => {
     const price = calcPrice(p);
@@ -1015,14 +1084,23 @@ async function shopProducts() {
     const gp = session.prices[p.karat] || 0;
     const goldValue = gp * w;
     const making = price - goldValue;
- 
+
+    const imgs = getProductImages(p);
+    window._productImages[p.id] = imgs;
+    const imgHtml = imgs.length > 0
+      ? '<div style="position:relative;cursor:pointer" onclick="openProductLightbox(\'' + p.id + '\', 0)">' +
+          '<img src="' + imgs[0] + '" onerror="this.style.display=\'none\'">' +
+          (imgs.length > 1 ? '<div style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700">📷 ' + imgs.length + '</div>' : '') +
+        '</div>'
+      : '';
+
     const tags = (p.tags || []).map(t =>
       `<span style="background:#e0e7ff;color:#4338ca;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;margin:2px">${esc(t)}</span>`
     ).join('');
- 
+
     cards += `
       <div class="card">
-        ${(p.image_data || p.image_url) ? `<img src="${p.image_data || p.image_url}" onerror="this.style.display='none'">` : ''}
+        ${imgHtml}
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
           <span style="font-family:monospace;background:#f1f5f9;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;color:#334155">${esc(p.sku || '—')}</span>
           ${p.status === 'hidden' ? '<span class="bd w">مخفي</span>' : '<span class="bd o">معروض</span>'}
@@ -1043,7 +1121,7 @@ async function shopProducts() {
       </div>
     `;
   });
- 
+
   $('#shopContent').innerHTML = `
     <div class="panel">
       <h2>🔗 رابط متجرك للزبائن</h2>
@@ -1063,19 +1141,19 @@ async function shopProducts() {
         </div>
       </div>
     </div>
- 
+
     <div class="panel">
       <h2>💰 أسعار الذهب اليوم</h2>
       <div class="sts">${goldPricesBar}</div>
     </div>
- 
+
     <div class="panel">
       <h2>📊 إحصائيات المخزون</h2>
       <div class="sts">
         <div class="st"><div class="l">إجمالي القطع</div><div class="v b">${stats.total}</div></div>
         <div class="st"><div class="l">إجمالي الوزن</div><div class="v">${stats.totalWeight.toFixed(2)} جم</div></div>
       </div>
- 
+
       <h3 style="font-size:13.5px;margin:14px 0 8px;color:#c9a227">🟡 قيمة الذهب الخام (بدون أجور)</h3>
       <div class="sts">
         <div class="st" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#fbbf24">
@@ -1091,7 +1169,7 @@ async function shopProducts() {
           <div class="v" style="color:#16a34a;font-size:24px">${mn(stats.totalFullValue)} ل.س</div>
         </div>
       </div>
- 
+
       ${karatRows ? `
       <h3 style="font-size:13.5px;margin:16px 0 8px;color:#c9a227">تفصيل حسب العيار</h3>
       <div class="tbl-wrap">
@@ -1103,10 +1181,10 @@ async function shopProducts() {
           <tbody>${karatRows}</tbody>
         </table>
       </div>` : ''}
- 
+
       ${tagChips ? `<h3 style="font-size:13.5px;margin:16px 0 8px;color:#c9a227">التصنيفات</h3><div>${tagChips}</div>` : ''}
     </div>
- 
+
     <div class="panel">
       <h2>📦 منتجاتك (${products.length})</h2>
       <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap">
@@ -1116,14 +1194,13 @@ async function shopProducts() {
           style="flex:1;min-width:200px">
         ${shopSearchQuery ? '<button class="b" onclick="shopSearchChange(\'\')">✕ مسح</button>' : ''}
       </div>
- 
+
       ${q ? `<div style="background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:13px;color:#1e40af">🔎 نتائج البحث: <strong>${filteredProducts.length}</strong> من أصل ${products.length}</div>` : ''}
- 
+
       ${cards ? `<div class="grid">${cards}</div>` : (q ? '<div class="empty">لا توجد نتائج مطابقة</div>' : '<div class="empty">لا منتجات بعد</div>')}
     </div>
   `;
- 
-  // إعادة التركيز على حقل البحث إذا كنا نبحث
+
   if (shopSearchQuery) {
     setTimeout(() => {
       const inp = $('#shopSearch');
@@ -1131,20 +1208,18 @@ async function shopProducts() {
     }, 10);
   }
 }
- 
+
 function shopSearchChange(v) {
   shopSearchQuery = v;
-  // احتفظ بقيمة البحث أثناء إعادة الرسم
-  const sel = window.getSelection();
   shopProducts();
 }
- 
+
 async function togglePublicLink() {
   const current = session.shop.public_enabled !== false;
   const newVal = !current;
   const label = newVal ? 'تشغيل' : 'إيقاف';
   if (!confirm(label + ' رابط متجرك للزبائن؟' + (newVal ? '' : '\n\nلن يستطيع الزبائن الوصول للمنتجات.'))) return;
- 
+
   try {
     await sqlQuery('UPDATE shops SET public_enabled = $1 WHERE id = $2', [newVal, session.shop.id]);
     session.shop.public_enabled = newVal;
@@ -1163,12 +1238,10 @@ function calcPrice(p) {
   else making = parseFloat(p.making_charge_value || 0);
   return base + making;
 }
-let editingProductId = null
-  
+
 function shopAddProduct() {
   editingProductId = null;
- 
-  // التحقق من الحد الأقصى
+
   const maxP = session.shop.max_products || 100;
   db.from('products').select('id').eq('shop_id', session.shop.id).then(function(r) {
     const count = (r.data || []).length;
@@ -1184,20 +1257,19 @@ function shopEditProduct(id) {
     if (r.error || !r.data) return alert('المنتج غير موجود');
     editingProductId = id;
     renderProductForm(r.data);
- 
-    // تحديث القائمة الجانبية يدوياً بدون استدعاء shopTab
+
     $$('#shopScreen .nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === 'addProduct'));
   });
 }
 function renderProductForm(p) {
+  productImages = getProductImages(p);
   const tagsStr = (p.tags || []).join('، ');
   const autoSku = p.sku || ('P-' + Date.now().toString(36).toUpperCase().slice(-6));
-  const hasImage = p.image_data || p.image_url;
- 
+
   $('#shopContent').innerHTML = `
     <div class="panel">
       <h2>${editingProductId ? '✏️ تعديل منتج' : '➕ إضافة منتج'}</h2>
- 
+
       <div class="g2">
         <div class="f">
           <label>رقم القطعة *</label>
@@ -1208,33 +1280,26 @@ function renderProductForm(p) {
           <input id="npTitle" value="${esc(p.title || '')}">
         </div>
       </div>
- 
+
       <div class="f"><label>الوصف</label><textarea id="npDesc" rows="2" style="font-family:inherit;resize:vertical">${esc(p.description || '')}</textarea></div>
- 
-      <!-- صورة المنتج -->
+
       <div class="f">
-        <label>صورة المنتج</label>
+        <label>صور المنتج (<span id="imgCount">${productImages.length}</span>)</label>
         <div style="background:#f8fafc;border:2px dashed #cbd5e1;border-radius:10px;padding:16px;text-align:center">
-          <div id="imgPreviewBox" style="${hasImage ? '' : 'display:none;'}margin-bottom:10px">
-            <img id="imgPreview" src="${hasImage ? esc(p.image_data || p.image_url) : ''}" style="max-width:100%;max-height:260px;border-radius:8px;border:1px solid #e2e8f0">
-            <div id="imgInfo" style="font-size:11.5px;color:#64748b;margin-top:6px"></div>
-          </div>
-          <input type="file" id="npFile" accept="image/*" style="display:none" onchange="handleImageUpload(event)">
+          <div id="imgPreviewBox" style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px"></div>
+          <input type="file" id="npFile" accept="image/*" multiple style="display:none" onchange="handleImageUpload(event)">
           <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-            <button type="button" class="b p" onclick="$('#npFile').click()">📷 اختيار صورة من الجهاز</button>
-            ${hasImage ? '<button type="button" class="b d" onclick="removeProductImage()">🗑️ حذف الصورة</button>' : ''}
+            <button type="button" class="b p" onclick="$('#npFile').click()">📷 إضافة صور</button>
           </div>
-          <div style="font-size:11.5px;color:#64748b;margin-top:8px">💡 يتم ضغط الصورة تلقائياً قبل الحفظ</div>
+          <div style="font-size:11.5px;color:#64748b;margin-top:8px">💡 يمكنك إضافة أكثر من صورة • تُضغط تلقائياً • اضغط على الصورة لعرضها كاملة</div>
         </div>
-        <input type="hidden" id="npImgData" value="${esc(p.image_data || '')}">
-        <input type="hidden" id="npImgUrl" value="${esc(p.image_url || '')}">
       </div>
- 
+
       <div class="f">
         <label>التصنيفات (افصل بفاصلة "،")</label>
         <input id="npTags" value="${esc(tagsStr)}" placeholder="خواتم، رجالي، كلاسيك">
       </div>
- 
+
       <div class="g2">
         <div class="f"><label>الوزن (جرام) *</label><input id="npWeight" type="number" step="0.001" value="${p.weight || ''}"></div>
         <div class="f"><label>العيار *</label>
@@ -1243,7 +1308,7 @@ function renderProductForm(p) {
           </select>
         </div>
       </div>
- 
+
       <div class="g2">
         <div class="f"><label>نوع المصنعية *</label>
           <select id="npType">
@@ -1254,69 +1319,91 @@ function renderProductForm(p) {
         </div>
         <div class="f"><label>قيمة المصنعية *</label><input id="npVal" type="number" step="0.01" value="${p.making_charge_value || 0}"></div>
       </div>
- 
+
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="b p" style="padding:11px 24px" onclick="saveProduct()">💾 ${editingProductId ? 'حفظ التعديلات' : 'حفظ المنتج'}</button>
         ${editingProductId ? '<button class="b" style="padding:11px 24px" onclick="editingProductId=null;shopTab(\'products\')">إلغاء</button>' : ''}
       </div>
     </div>
   `;
+
+  renderProductImagesPreview();
 }
- 
-async function handleImageUpload(event) {
-  const file = event.target.files[0];
-  if (!file) return;
- 
-  if (file.size > 8 * 1024 * 1024) {
-    alert('⚠️ حجم الصورة كبير جداً (الحد 8MB)');
-    event.target.value = '';
+
+function renderProductImagesPreview() {
+  const box = $('#imgPreviewBox');
+  const countEl = $('#imgCount');
+  if (!box) return;
+  if (countEl) countEl.textContent = productImages.length;
+
+  window._productImages = window._productImages || {};
+  window._productImages['__preview__'] = productImages;
+
+  if (productImages.length === 0) {
+    box.innerHTML = '<div style="color:#64748b;font-size:13px;padding:20px">لا توجد صور بعد</div>';
     return;
   }
- 
-  const box = $('#imgPreviewBox');
-  const info = $('#imgInfo');
-  box.style.display = 'block';
-  $('#imgPreview').src = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100"><text x="100" y="55" text-anchor="middle" fill="%2364748b">⏳ جاري الضغط...</text></svg>';
-  info.textContent = '';
- 
-  try {
-    const result = await compressImage(file, 900, 0.75);
-    $('#imgPreview').src = result.dataUrl;
-    $('#npImgData').value = result.dataUrl;
-    $('#npImgUrl').value = '';
-    info.innerHTML = '✅ <strong>' + result.width + '×' + result.height + '</strong> • ' +
-      'قبل: ' + result.originalKB + 'KB → بعد: <strong style="color:#16a34a">' + result.compressedKB + 'KB</strong>';
-  } catch (e) {
-    alert('❌ خطأ: ' + e.message);
-    box.style.display = 'none';
+
+  box.innerHTML = productImages.map((src, i) =>
+    '<div style="position:relative;width:120px;height:120px;border-radius:8px;overflow:hidden;border:1px solid #e2e8f0">' +
+      '<img src="' + src + '" style="width:100%;height:100%;object-fit:cover;cursor:pointer" onclick="openProductLightbox(\'__preview__\', ' + i + ')">' +
+      '<button type="button" onclick="removeProductImageAt(' + i + ')" style="position:absolute;top:4px;left:4px;background:rgba(220,38,38,.9);color:#fff;border:0;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:14px;line-height:1">✕</button>' +
+    '</div>'
+  ).join('');
+}
+
+function removeProductImageAt(i) {
+  productImages.splice(i, 1);
+  renderProductImagesPreview();
+}
+
+async function handleImageUpload(event) {
+  const files = Array.from(event.target.files || []);
+  if (files.length === 0) return;
+
+  for (const file of files) {
+    if (file.size > 8 * 1024 * 1024) {
+      alert('⚠️ حجم صورة كبير جداً (الحد 8MB): ' + file.name);
+      continue;
+    }
+    try {
+      const result = await compressImage(file, 900, 0.75);
+      productImages.push(result.dataUrl);
+    } catch (e) {
+      alert('❌ خطأ في ' + file.name + ': ' + e.message);
+    }
   }
+
+  renderProductImagesPreview();
   event.target.value = '';
 }
- 
+
 function removeProductImage() {
-  if (!confirm('حذف صورة المنتج؟')) return;
-  $('#npImgData').value = '';
-  $('#npImgUrl').value = '';
-  $('#imgPreviewBox').style.display = 'none';
-  $('#imgPreview').src = '';
+  if (!confirm('حذف كل الصور؟')) return;
+  productImages = [];
+  renderProductImagesPreview();
 }
+
 async function saveProduct() {
   const sku = $('#npSku').value.trim();
   const title = $('#npTitle').value.trim();
   const desc = $('#npDesc').value.trim();
-  const imgData = $('#npImgData').value;
-  const imgUrl = $('#npImgUrl').value;
   const weight = parseFloat($('#npWeight').value);
   const karat = parseInt($('#npKarat').value);
   const type = $('#npType').value;
   const val = parseFloat($('#npVal').value) || 0;
   const tagsRaw = $('#npTags').value.trim();
   const tags = tagsRaw ? tagsRaw.split(/[,،]/).map(t => t.trim()).filter(t => t) : [];
- 
+
   if (!sku) return alert('رقم القطعة مطلوب');
   if (!title) return alert('اسم المنتج مطلوب');
   if (!weight || weight <= 0) return alert('الوزن مطلوب');
- 
+
+  const images = productImages.slice();
+  const imgData = images[0] || null;
+  const imgUrl = null;
+  const imagesJson = JSON.stringify(images);
+
   try {
     if (editingProductId) {
       const dup = await sqlQuery(
@@ -1324,10 +1411,10 @@ async function saveProduct() {
         [sku, session.shop.id, editingProductId]
       );
       if (dup.length > 0) return alert('⚠️ رقم القطعة مستخدم من قبل');
- 
+
       await sqlQuery(
-        `UPDATE products SET sku=$1, title=$2, description=$3, image_url=$4, image_data=$5, weight=$6, karat=$7, making_charge_type=$8, making_charge_value=$9, tags=$10 WHERE id=$11`,
-        [sku, title, desc, imgUrl, imgData || null, weight, karat, type, val, tags, editingProductId]
+        `UPDATE products SET sku=$1, title=$2, description=$3, image_url=$4, image_data=$5, images=$6, weight=$7, karat=$8, making_charge_type=$9, making_charge_value=$10, tags=$11 WHERE id=$12`,
+        [sku, title, desc, imgUrl, imgData, imagesJson, weight, karat, type, val, tags, editingProductId]
       );
       alert('✅ تم حفظ التعديلات');
     } else {
@@ -1336,10 +1423,10 @@ async function saveProduct() {
         [sku, session.shop.id]
       );
       if (dup.length > 0) return alert('⚠️ رقم القطعة مستخدم من قبل');
- 
+
       await sqlQuery(
-        `INSERT INTO products (shop_id, sku, title, description, image_url, image_data, weight, karat, making_charge_type, making_charge_value, status, tags) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'available',$11)`,
-        [session.shop.id, sku, title, desc, imgUrl, imgData || null, weight, karat, type, val, tags]
+        `INSERT INTO products (shop_id, sku, title, description, image_url, image_data, images, weight, karat, making_charge_type, making_charge_value, status, tags) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'available',$12)`,
+        [session.shop.id, sku, title, desc, imgUrl, imgData, imagesJson, weight, karat, type, val, tags]
       );
       alert('✅ تم حفظ المنتج');
     }
@@ -1352,25 +1439,25 @@ async function toggleProduct(id, status) {
   await db.from('products').update({ status: ns }).eq('id', id);
   shopProducts();
 }
- 
+
 async function deleteProduct(id) {
   if (!confirm('حذف المنتج؟')) return;
   await db.from('products').delete().eq('id', id);
   shopProducts();
 }
- 
+
 function copyShopLink() {
   const url = location.origin + location.pathname + '#shop=' + session.shop.slug;
   navigator.clipboard.writeText(url).then(() => alert('✅ تم نسخ الرابط:\n' + url));
 }
 function shopSettings() {
   const s = session.shop;
- 
+
   $('#shopContent').innerHTML = `
     <div class="panel">
       <h2>✏️ تعديل بيانات محلك</h2>
       <p style="color:#64748b;font-size:12.5px;margin-bottom:14px">💡 تُحدَّث فوراً على متجرك ورابط زبائنك</p>
- 
+
       <div class="g2">
         <div class="f">
           <label>اسم المحل *</label>
@@ -1381,7 +1468,7 @@ function shopSettings() {
           <input id="ssOwner" value="${esc(s.owner_name || '')}" placeholder="اسم صاحب المحل">
         </div>
       </div>
- 
+
       <div class="g2">
         <div class="f">
           <label>رقم واتساب *</label>
@@ -1393,21 +1480,21 @@ function shopSettings() {
           <input id="ssCity" value="${esc(s.city || '')}" placeholder="الرياض">
         </div>
       </div>
- 
+
       <div class="f">
         <label>رابط متجرك (slug) *</label>
         <input id="ssSlug" value="${esc(s.slug || '')}" pattern="[a-z0-9-]+" style="direction:ltr;text-align:right">
         <div style="font-size:11px;color:#64748b;margin-top:4px">⚠️ تغيير الرابط يُبطل الرابط القديم الذي شاركته مع زبائنك</div>
       </div>
- 
+
       <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;margin:10px 0">
         <div style="font-size:12px;color:#64748b;margin-bottom:4px">رابطك الحالي:</div>
         <div style="font-family:monospace;font-size:11.5px;direction:ltr;word-break:break-all">${esc(location.origin + '/#shop=' + s.slug)}</div>
       </div>
- 
+
       <button class="b p" style="padding:11px 24px;font-weight:700" onclick="saveShopProfile()">💾 حفظ البيانات</button>
     </div>
- 
+
     <div class="panel">
       <h2>🔑 تغيير كلمة المرور</h2>
       <div class="f"><label>كلمة المرور الحالية</label><input id="curPass" type="password"></div>
@@ -1417,7 +1504,31 @@ function shopSettings() {
       </div>
       <button class="b p" style="padding:11px 24px;font-weight:700" onclick="shopChangePass()">💾 حفظ كلمة المرور</button>
     </div>
- 
+
+    <div class="panel">
+      <h2>👁️ ما يظهر للزبائن في رابط المتجر</h2>
+      <p style="color:#64748b;font-size:12.5px;margin-bottom:14px">تحكم بما يراه الزوار في صفحتك العامة</p>
+      <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:6px 14px">
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid #e2e8f0">
+          <input type="checkbox" id="pubShowPrices" style="width:18px;height:18px;padding:0;margin:0;flex-shrink:0;cursor:pointer" ${s.pub_show_prices !== false ? 'checked' : ''}>
+          <span><strong>عرض الأسعار</strong><br><small style="color:#64748b;font-size:11.5px">قيمة الذهب، الأجور، الإجمالي، سعر الجرام</small></span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid #e2e8f0">
+          <input type="checkbox" id="pubShowDetails" style="width:18px;height:18px;padding:0;margin:0;flex-shrink:0;cursor:pointer" ${s.pub_show_details !== false ? 'checked' : ''}>
+          <span><strong>عرض التفاصيل</strong><br><small style="color:#64748b;font-size:11.5px">الوزن، العيار، الوصف، رقم القطعة، التصنيفات</small></span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 0;border-bottom:1px solid #e2e8f0">
+          <input type="checkbox" id="pubShowCalculator" style="width:18px;height:18px;padding:0;margin:0;flex-shrink:0;cursor:pointer" ${s.pub_show_calculator !== false ? 'checked' : ''}>
+          <span><strong>عرض الحاسبة</strong><br><small style="color:#64748b;font-size:11.5px">حاسبة حساب سعر الذهب</small></span>
+        </label>
+        <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px 0">
+          <input type="checkbox" id="pubShowWa" style="width:18px;height:18px;padding:0;margin:0;flex-shrink:0;cursor:pointer" ${s.pub_show_wa !== false ? 'checked' : ''}>
+          <span><strong>زر واتساب</strong><br><small style="color:#64748b;font-size:11.5px">زر "اطلب عبر واتساب" لكل منتج + زر واتساب في الأعلى</small></span>
+        </label>
+      </div>
+      <button class="b p" style="padding:11px 24px;margin-top:14px;font-weight:700" onclick="savePubSettings()">💾 حفظ الإعدادات</button>
+    </div>
+
     <div class="panel">
       <h2>ℹ️ معلومات حسابك</h2>
       <div style="font-size:13px;color:#64748b;line-height:2">
@@ -1428,60 +1539,72 @@ function shopSettings() {
       </div>
     </div>
   `;
- 
-  // جلب عدد المنتجات
+
   db.from('products').select('id').eq('shop_id', s.id).then(function(r) {
     const cnt = (r.data || []).length;
     const el = $('#ssCount');
     if (el) el.textContent = cnt;
   });
 }
-  async function saveShopProfile() {
+
+async function savePubSettings() {
+  try {
+    const prices = $('#pubShowPrices').checked;
+    const details = $('#pubShowDetails').checked;
+    const calc = $('#pubShowCalculator').checked;
+    const wa = $('#pubShowWa').checked;
+    await sqlQuery(
+      'UPDATE shops SET pub_show_prices=$1, pub_show_details=$2, pub_show_calculator=$3, pub_show_wa=$4 WHERE id=$5',
+      [prices, details, calc, wa, session.shop.id]
+    );
+    session.shop.pub_show_prices = prices;
+    session.shop.pub_show_details = details;
+    session.shop.pub_show_calculator = calc;
+    session.shop.pub_show_wa = wa;
+    alert('✅ تم حفظ الإعدادات');
+  } catch (e) { alert('❌ خطأ: ' + e.message); }
+}
+
+async function saveShopProfile() {
   const name = $('#ssName').value.trim();
   const owner = $('#ssOwner').value.trim();
   const wa = $('#ssWa').value.trim();
   const city = $('#ssCity').value.trim();
   const slug = $('#ssSlug').value.trim().toLowerCase();
- 
+
   if (!name) return alert('اسم المحل مطلوب');
   if (!wa) return alert('رقم واتساب مطلوب');
   if (!slug) return alert('الرابط مطلوب');
   if (!/^[a-z0-9-]+$/.test(slug)) return alert('الرابط: حروف إنجليزية صغيرة وأرقام وشُرَط فقط');
- 
-  // التحقق من عدم تكرار الاسم
+
   const dupName = await sqlQuery('SELECT id FROM shops WHERE name = $1 AND id != $2', [name, session.shop.id]);
   if (dupName.length > 0) return alert('⚠️ اسم المحل مستخدم من قبل. اختر اسماً آخر.');
- 
-  // التحقق من عدم تكرار الرابط
+
   const dupSlug = await sqlQuery('SELECT id FROM shops WHERE slug = $1 AND id != $2', [slug, session.shop.id]);
   if (dupSlug.length > 0) return alert('⚠️ الرابط مستخدم من قبل. اختر رابطاً آخر.');
- 
-  // لو تغيّر الرابط، تنبيه
+
   if (slug !== session.shop.slug) {
     if (!confirm('⚠️ تغيير الرابط يُبطل الرابط القديم:\n' + location.origin + '/#shop=' + session.shop.slug + '\n\nالرابط الجديد:\n' + location.origin + '/#shop=' + slug + '\n\nمتابعة؟')) return;
   }
- 
+
   try {
     await sqlQuery(
       'UPDATE shops SET name=$1, owner_name=$2, whatsapp=$3, city=$4, slug=$5 WHERE id=$6',
       [name, owner, wa, city, slug, session.shop.id]
     );
- 
-    // تحديث session.shop
+
     session.shop.name = name;
     session.shop.owner_name = owner;
     session.shop.whatsapp = wa;
     session.shop.city = city;
     session.shop.slug = slug;
- 
-    // تحديث localStorage للجلسة
+
     localStorage.setItem('gold_shop_session', JSON.stringify({ id: session.shop.id, slug: slug }));
- 
-    // تحديث العنوان في الأعلى
+
     $('#shopTitle').textContent = name;
- 
+
     alert('✅ تم حفظ البيانات بنجاح');
-    shopSettings(); // إعادة رسم الصفحة
+    shopSettings();
   } catch (e) {
     alert('❌ خطأ: ' + e.message);
   }
@@ -1499,11 +1622,11 @@ async function shopChangePass() {
   alert('✅ تم التغيير');
   $('#curPass').value = ''; $('#newPass').value = ''; $('#newPass2').value = '';
 }
- 
+
 // ==================== Public Shop View ====================
 let publicProducts = [];
 let publicFilter = '';
- 
+
 async function loadPublicShop(slug) {
   const r = await db.from('shops').select('*').eq('slug', slug).single();
   if (r.error || !r.data) return showPublicError('المحل غير موجود');
@@ -1511,27 +1634,39 @@ async function loadPublicShop(slug) {
   if (shop.status !== 'active') return showPublicError('الحساب موقوف حالياً');
   if (shop.public_enabled === false) return showPublicError('رابط المتجر موقوف مؤقتاً. تواصل مع الصائغ.');
   if (shop.expires_at && new Date(shop.expires_at) < new Date()) return showPublicError('انتهت صلاحية هذا المحل');
- 
+
   await loadPrices();
   const pr = await db.from('products').select('*').eq('shop_id', shop.id).order('created_at', { ascending: false });
   publicProducts = (pr.data || []).filter(p => p.status === 'available');
- 
+
   session.publicShop = shop;
   $('#pubShopName').textContent = '💎 ' + shop.name + (shop.city ? ' — ' + shop.city : '');
   const waMsg = encodeURIComponent('مرحباً، أريد الاستفسار عن منتجاتكم');
   $('#pubWhatsapp').href = 'https://wa.me/' + (shop.whatsapp || '').replace(/\D/g, '') + '?text=' + waMsg;
- 
+
+  if (shop.pub_show_wa === false) {
+    $('#pubWhatsapp').style.display = 'none';
+  } else {
+    $('#pubWhatsapp').style.display = '';
+  }
+
   renderPublicShop();
 }
+
 function renderPublicShop() {
   const shop = session.publicShop;
   const products = publicProducts;
- 
+
+  const S = {
+    prices: shop.pub_show_prices !== false,
+    details: shop.pub_show_details !== false,
+    calc: shop.pub_show_calculator !== false,
+    wa: shop.pub_show_wa !== false,
+  };
+
   let html = '';
   let cards = '';
-  let allTags = [];
- 
-  // استخراج التصنيفات
+
   const tagSet = {};
   products.forEach(function(p) {
     (p.tags || []).forEach(function(t) {
@@ -1539,14 +1674,13 @@ function renderPublicShop() {
       tagSet[t]++;
     });
   });
-  allTags = Object.keys(tagSet).sort(function(a, b) { return a.localeCompare(b, 'ar'); });
- 
-  // فلترة
+  const allTags = Object.keys(tagSet).sort(function(a, b) { return a.localeCompare(b, 'ar'); });
+
   const shopQ = (window.publicSearch || '').trim().toLowerCase();
   let filtered = publicFilter ? products.filter(function(p) {
     return (p.tags || []).indexOf(publicFilter) !== -1;
   }) : products.slice();
- 
+
   if (shopQ) {
     filtered = filtered.filter(function(p) {
       const inSku = (p.sku || '').toLowerCase().indexOf(shopQ) !== -1;
@@ -1555,8 +1689,9 @@ function renderPublicShop() {
       return inSku || inTitle || inDesc;
     });
   }
- 
-  // بطاقات المنتجات
+
+  window._productImages = window._productImages || {};
+
   filtered.forEach(function(p) {
     const w = parseFloat(p.weight) || 0;
     const gp = session.prices[p.karat] || 0;
@@ -1566,95 +1701,120 @@ function renderPublicShop() {
     else if (p.making_charge_type === 'percent') making = goldValue * parseFloat(p.making_charge_value || 0) / 100;
     else making = parseFloat(p.making_charge_value || 0);
     const total = goldValue + making;
- 
+
+    const imgs = getProductImages(p);
+    window._productImages[p.id] = imgs;
+
     let tagsHtml = '';
     (p.tags || []).forEach(function(t) {
       tagsHtml += '<span style="background:#e0e7ff;color:#4338ca;padding:2px 8px;border-radius:20px;font-size:10.5px;font-weight:700;margin:2px">' + esc(t) + '</span>';
     });
- 
-    const waLink = 'https://wa.me/' + (shop.whatsapp || '').replace(/\D/g, '') + '?text=' +
-      encodeURIComponent('مرحباً، أرغب بطلب:\n' + p.title + '\nالوزن: ' + p.weight + ' جم\nالعيار: ' + p.karat + '\nالسعر: ' + total.toFixed(2) + ' ل.س');
- 
+
     cards += '<div class="card">';
-    const imgSrc = p.image_data || p.image_url;
-if (imgSrc) cards += '<img src="' + imgSrc + '" onerror="this.style.display=\'none\'">';
-    cards += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">';
-    cards += '<span style="font-family:monospace;background:#f1f5f9;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;color:#334155">' + esc(p.sku || '—') + '</span>';
-    cards += '</div>';
+
+    if (imgs.length > 0) {
+      cards += '<div style="position:relative;cursor:pointer" onclick="openProductLightbox(\'' + p.id + '\', 0)">';
+      cards += '<img src="' + imgs[0] + '" onerror="this.style.display=\'none\'">';
+      if (imgs.length > 1) {
+        cards += '<div style="position:absolute;bottom:8px;left:8px;background:rgba(0,0,0,.65);color:#fff;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:700">📷 ' + imgs.length + '</div>';
+      }
+      cards += '</div>';
+    }
+
+    if (S.details) {
+      cards += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">';
+      cards += '<span style="font-family:monospace;background:#f1f5f9;padding:3px 8px;border-radius:6px;font-size:11.5px;font-weight:700;color:#334155">' + esc(p.sku || '—') + '</span>';
+      cards += '</div>';
+    }
+
     cards += '<h3>' + esc(p.title) + '</h3>';
-    if (tagsHtml) cards += '<div style="margin:4px 0">' + tagsHtml + '</div>';
-    if (p.description) cards += '<div class="meta">' + esc(p.description) + '</div>';
- 
-    cards += '<div style="background:#f8fafc;border-radius:8px;padding:10px;margin:10px 0;font-size:12.5px;border:1px solid #e2e8f0">';
-    cards += '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#64748b">الوزن:</span><strong>' + p.weight + ' جم</strong></div>';
-    cards += '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#64748b">العيار:</span><strong>' + p.karat + '</strong></div>';
-    cards += '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#64748b">سعر الجرام:</span><strong style="color:#c9a227">' + mn(gp) + '</strong></div>';
-    cards += '<div style="display:flex;justify-content:space-between;margin-bottom:4px;padding-top:4px;border-top:1px dashed #cbd5e1"><span style="color:#64748b">قيمة الذهب:</span><strong style="color:#c9a227">' + mn(goldValue) + ' ل.س</strong></div>';
-    cards += '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:#64748b">الأجور:</span><strong style="color:#2563eb">' + mn(making) + ' ل.س</strong></div>';
-    cards += '<div style="display:flex;justify-content:space-between;padding-top:6px;border-top:2px solid #16a34a;font-size:15px"><strong>الإجمالي:</strong><strong style="color:#16a34a">' + mn(total) + ' ل.س</strong></div>';
-    cards += '</div>';
- 
-    cards += '<a class="wa" href="' + waLink + '" target="_blank" style="display:block;text-align:center">📱 اطلب عبر واتساب</a>';
+
+    if (S.details) {
+      if (tagsHtml) cards += '<div style="margin:4px 0">' + tagsHtml + '</div>';
+      if (p.description) cards += '<div class="meta">' + esc(p.description) + '</div>';
+    }
+
+    if (S.details || S.prices) {
+      cards += '<div style="background:#f8fafc;border-radius:8px;padding:10px;margin:10px 0;font-size:12.5px;border:1px solid #e2e8f0">';
+      if (S.details) {
+        cards += '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#64748b">الوزن:</span><strong>' + p.weight + ' جم</strong></div>';
+        cards += '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#64748b">العيار:</span><strong>' + p.karat + '</strong></div>';
+      }
+      if (S.prices) {
+        cards += '<div style="display:flex;justify-content:space-between;margin-bottom:4px"><span style="color:#64748b">سعر الجرام:</span><strong style="color:#c9a227">' + mn(gp) + '</strong></div>';
+        cards += '<div style="display:flex;justify-content:space-between;margin-bottom:4px;padding-top:4px;border-top:1px dashed #cbd5e1"><span style="color:#64748b">قيمة الذهب:</span><strong style="color:#c9a227">' + mn(goldValue) + ' ل.س</strong></div>';
+        cards += '<div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:#64748b">الأجور:</span><strong style="color:#2563eb">' + mn(making) + ' ل.س</strong></div>';
+        cards += '<div style="display:flex;justify-content:space-between;padding-top:6px;border-top:2px solid #16a34a;font-size:15px"><strong>الإجمالي:</strong><strong style="color:#16a34a">' + mn(total) + ' ل.س</strong></div>';
+      }
+      cards += '</div>';
+    }
+
+    if (S.wa) {
+      const parts = ['مرحباً، أرغب بطلب:', p.title];
+      if (S.details) { parts.push('الوزن: ' + p.weight + ' جم'); parts.push('العيار: ' + p.karat); }
+      if (S.prices) parts.push('السعر: ' + total.toFixed(2) + ' ل.س');
+      const waLink = 'https://wa.me/' + (shop.whatsapp || '').replace(/\D/g, '') + '?text=' + encodeURIComponent(parts.join('\n'));
+      cards += '<a class="wa" href="' + waLink + '" target="_blank" style="display:block;text-align:center">📱 اطلب عبر واتساب</a>';
+    }
+
     cards += '</div>';
   });
- 
-  // شريط الفلاتر
+
   let filterBar = '';
-  if (allTags.length) {
+  if (allTags.length && S.details) {
     filterBar += '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:20px">';
     filterBar += '<div style="font-size:12px;color:#64748b;font-weight:700;margin-bottom:8px">🔍 تصفية حسب التصنيف:</div>';
     filterBar += '<div style="display:flex;gap:6px;flex-wrap:wrap">';
-    filterBar += '<button class="b sm ' + (!publicFilter ? 'p' : '') + '" onclick="filterPublic(\'\')">الكل (' + products.length + ')</button>';
+    filterBar += '<button class="b sm ' + (!publicFilter ? 'p' : '') + '" data-tag="" onclick="filterPublic(this.dataset.tag)">الكل (' + products.length + ')</button>';
     allTags.forEach(function(t) {
       const c = tagSet[t];
-      filterBar += '<button class="b sm ' + (publicFilter === t ? 'p' : '') + '" onclick="filterPublic(\'' + esc(t).replace(/'/g, "\\'") + '\')">' + esc(t) + ' (' + c + ')</button>';
+      filterBar += '<button class="b sm ' + (publicFilter === t ? 'p' : '') + '" data-tag="' + esc(t) + '" onclick="filterPublic(this.dataset.tag)">' + esc(t) + ' (' + c + ')</button>';
     });
     filterBar += '</div></div>';
   }
- 
-  // بناء الصفحة
-  html += '<div class="calc">';
-  html += '<h2>🧮 حاسبة الذهب</h2>';
-  html += '<p style="font-size:13px;color:#78350e;margin-bottom:12px">احسب سعر أي قطعة حسب أسعار اليوم</p>';
-  html += '<div class="g2">';
-  html += '<div class="f"><label>الوزن (جرام)</label><input id="calcW" type="number" step="0.01" value="1" oninput="runCalc()"></div>';
-  html += '<div class="f"><label>العيار</label><select id="calcK" onchange="runCalc()">';
-  [24,22,21,18,14].forEach(function(k) {
-    html += '<option value="' + k + '"' + (k === 21 ? ' selected' : '') + '>' + k + '</option>';
-  });
-  html += '</select></div>';
-  html += '<div class="f"><label>المصنعية</label><input id="calcM" type="number" step="0.01" value="0" oninput="runCalc()"></div>';
-  html += '<div class="f"><label>نوع المصنعية</label><select id="calcT" onchange="runCalc()">';
-  html += '<option value="per_gram">لكل جرام</option>';
-  html += '<option value="percent">نسبة %</option>';
-  html += '<option value="fixed">مبلغ ثابت</option>';
-  html += '</select></div>';
-  html += '</div>';
-  html += '<div class="result" id="calcResult">—</div>';
-  html += '</div>';
- 
-  // حقل البحث
+
+  if (S.calc) {
+    html += '<div class="calc">';
+    html += '<h2>🧮 حاسبة الذهب</h2>';
+    html += '<p style="font-size:13px;color:#78350e;margin-bottom:12px">احسب سعر أي قطعة حسب أسعار اليوم</p>';
+    html += '<div class="g2">';
+    html += '<div class="f"><label>الوزن (جرام)</label><input id="calcW" type="number" step="0.01" value="1" oninput="runCalc()"></div>';
+    html += '<div class="f"><label>العيار</label><select id="calcK" onchange="runCalc()">';
+    [24,22,21,18,14].forEach(function(k) {
+      html += '<option value="' + k + '"' + (k === 21 ? ' selected' : '') + '>' + k + '</option>';
+    });
+    html += '</select></div>';
+    html += '<div class="f"><label>المصنعية</label><input id="calcM" type="number" step="0.01" value="0" oninput="runCalc()"></div>';
+    html += '<div class="f"><label>نوع المصنعية</label><select id="calcT" onchange="runCalc()">';
+    html += '<option value="per_gram">لكل جرام</option>';
+    html += '<option value="percent">نسبة %</option>';
+    html += '<option value="fixed">مبلغ ثابت</option>';
+    html += '</select></div>';
+    html += '</div>';
+    html += '<div class="result" id="calcResult">—</div>';
+    html += '</div>';
+  }
+
   html += '<div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:14px;margin-bottom:20px">';
   html += '<input id="publicSearch" placeholder="🔍 ابحث برقم القطعة أو الاسم..." value="' + esc(window.publicSearch || '') + '" oninput="publicSearchChange(this.value)">';
   html += '</div>';
- 
+
   html += filterBar;
- 
+
   html += '<div class="ttl">';
   html += '<h1>' + (publicFilter ? 'تصنيف: ' + esc(publicFilter) : 'منتجاتنا') + '</h1>';
   html += '<p>' + filtered.length + ' قطعة معروضة</p>';
   html += '</div>';
- 
+
   if (cards) {
     html += '<div class="grid">' + cards + '</div>';
   } else {
     html += '<div class="empty">لا توجد منتجات</div>';
   }
- 
+
   $('#publicContent').innerHTML = html;
-  runCalc();
- 
-  // إعادة التركيز على حقل البحث
+  if (S.calc) runCalc();
+
   if (window.publicSearch) {
     setTimeout(function() {
       const inp = $('#publicSearch');
@@ -1662,11 +1822,15 @@ if (imgSrc) cards += '<img src="' + imgSrc + '" onerror="this.style.display=\'no
     }, 10);
   }
 }
- 
+
 window.publicSearch = '';
 function publicSearchChange(v) {
   window.publicSearch = v;
   renderPublicShop();
+  setTimeout(() => {
+    const inp = $('#publicSearch');
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  }, 10);
 }
 function filterPublic(tag) {
   publicFilter = tag;
@@ -1684,7 +1848,7 @@ function runCalc() {
   else if (t === 'percent') making = base * m / 100;
   else making = m;
   const total = base + making;
- 
+
   $('#calcResult').innerHTML = `
     <div style="background:#fff;border-radius:8px;padding:14px;text-align:right;font-size:14px">
       <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e2e8f0">
@@ -1711,7 +1875,7 @@ function showPublicError(msg) {
   $('#pubWhatsapp').style.display = 'none';
   $('#publicContent').innerHTML = '<div class="empty" style="font-size:18px">❌ ' + esc(msg) + '</div>';
 }
- 
+
 // ==================== Router ====================
 async function route() {
   const hash = location.hash || '';
@@ -1723,13 +1887,13 @@ async function route() {
   }
   return false;
 }
-  async function setShopExpiry(id) {
+async function setShopExpiry(id) {
   const s = adminList.find(function(x) { return x.id === id; });
   if (!s) return;
- 
+
   const current = s.expires_at ? new Date(s.expires_at) : new Date();
   const currentStr = current.toISOString().slice(0, 10);
- 
+
   const input = prompt(
     '📅 تعيين تاريخ الانتهاء لـ: ' + s.name + '\n\n' +
     'اكتب التاريخ بصيغة YYYY-MM-DD\n' +
@@ -1737,10 +1901,10 @@ async function route() {
     currentStr
   );
   if (!input) return;
- 
+
   const newDate = new Date(input + 'T23:59:59');
   if (isNaN(newDate.getTime())) return alert('تاريخ غير صحيح');
- 
+
   try {
     await sqlQuery(
       'UPDATE shops SET expires_at = $1, status = $2 WHERE id = $3',
@@ -1765,7 +1929,6 @@ function copyToClipboard(text, el) {
       el.style.color = '';
     }, 1000);
   }).catch(() => {
-    // بديل لو لم يعمل clipboard
     const ta = document.createElement('textarea');
     ta.value = text;
     document.body.appendChild(ta);
@@ -1776,20 +1939,17 @@ function copyToClipboard(text, el) {
     setTimeout(() => { el.textContent = text; }, 1000);
   });
 }
-  window.publicSearch = '';
-function publicSearchChange(v) {
-  window.publicSearch = v;
-  renderPublicShop();
-  setTimeout(() => {
-    const inp = $('#publicSearch');
-    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
-  }, 10);
-}
+
 async function boot() {
+  if (/#shop=/i.test(location.hash || '')) {
+    $('#authScreen').classList.add('h');
+  }
+
+  await ensureSchema();
+
   const routed = await route();
   if (routed) return;
- 
-  // استعادة جلسة الأدمن
+
   if (sessionStorage.getItem('gold_admin') === '1') {
     session.admin = true;
     await loadPrices();
@@ -1797,8 +1957,7 @@ async function boot() {
     showAdminScreen();
     return;
   }
- 
-  // استعادة جلسة الصائغ
+
   const sj = localStorage.getItem('gold_shop_session');
   if (sj) {
     try {
@@ -1813,13 +1972,13 @@ async function boot() {
     } catch (e) {}
     localStorage.removeItem('gold_shop_session');
   }
- 
+
   hideAll();
   $('#authScreen').classList.remove('h');
 }
- 
+
 window.addEventListener('hashchange', () => { location.reload(); });
- 
+
 // Expose functions
 Object.assign(window, {
   switchAuth, doShopLogin, doAdminLogin, adminLogout, shopLogout,
@@ -1828,13 +1987,14 @@ Object.assign(window, {
   shopTab, shopRefresh, shopProducts, shopAddProduct, saveProduct, toggleProduct, deleteProduct,
   copyShopLink, shopSettings, shopChangePass, runCalc,
   shopEditProduct, renderProductForm, filterPublic,
-  shopSearchChange, togglePublicLink, publicSearchChange,handleImageUpload, removeProductImage,
-  openShopEditModal, saveShopEdit,saveShopProfile,openModal, closeModal,reduceShop,setShopExpiry,
-  copyToClipboard   // ← أضف هذا
+  shopSearchChange, togglePublicLink, publicSearchChange, handleImageUpload, removeProductImage,
+  openShopEditModal, saveShopEdit, saveShopProfile, openModal, closeModal, reduceShop, setShopExpiry,
+  copyToClipboard,
+  // جديدة:
+  savePubSettings, openProductLightbox, lightboxNav, removeProductImageAt
 });
- 
+
 boot();
 </script>
 </body>
 </html>
- 
