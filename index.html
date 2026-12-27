@@ -1993,6 +1993,65 @@ Object.assign(window, {
   // جديدة:
   savePubSettings, openProductLightbox, lightboxNav, removeProductImageAt
 });
+// ─── تحسين سرعة زر إخفاء/إظهار المنتج ───
+(async function () {
+  // انتظر حتى تكون الدالة القديمة موجودة
+  const _origToggle = window.toggleProduct;
+  window.toggleProduct = async function (id, status) {
+    // إيجاد الزر عبر onclick
+    const btn = Array.from(document.querySelectorAll('button[onclick]'))
+      .find(b => {
+        const oc = b.getAttribute('onclick') || '';
+        return oc.includes(`toggleProduct('${id}',`);
+      });
+
+    // لو لم يُوجد الزر، نستخدم الطريقة القديمة
+    if (!btn) {
+      if (_origToggle) return _origToggle(id, status);
+      return;
+    }
+
+    const card = btn.closest('.card');
+    const ns = status === 'available' ? 'hidden' : 'available';
+    const origOnclick = btn.getAttribute('onclick');
+    const origText = btn.textContent;
+
+    // ── تحديث فوري (Optimistic UI) ──
+    btn.disabled = true;
+    btn.textContent = ns === 'available' ? 'إخفاء' : 'إظهار';
+    btn.setAttribute('onclick', `toggleProduct('${id}', '${ns}')`);
+
+    if (card) {
+      const badge = card.querySelector('.bd');
+      if (badge) {
+        badge.className = 'bd ' + (ns === 'hidden' ? 'w' : 'o');
+        badge.textContent = ns === 'hidden' ? 'مخفي' : 'معروض';
+      }
+    }
+
+    // ── إرسال للسيرفر في الخلفية ──
+    try {
+      const r = await db.from('products').update({ status: ns }).eq('id', id);
+      if (r.error) throw new Error(r.error.message);
+      btn.disabled = false;
+    } catch (e) {
+      // ── فشل: نرجع الحالة الأصلية ──
+      btn.setAttribute('onclick', origOnclick);
+      btn.textContent = origText;
+      btn.disabled = false;
+
+      if (card) {
+        const badge = card.querySelector('.bd');
+        if (badge) {
+          badge.className = 'bd ' + (status === 'hidden' ? 'w' : 'o');
+          badge.textContent = status === 'hidden' ? 'مخفي' : 'معروض';
+        }
+      }
+
+      alert('❌ خطأ: ' + e.message);
+    }
+  };
+})();
 
 boot();
 </script>
