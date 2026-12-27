@@ -1,0 +1,26 @@
+{
+  "name": "الفارس للذهب",
+  "short_name": "الفارس",
+  "description": "منصة الذهب",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#08211c",
+  "theme_color": "#0f3329",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
